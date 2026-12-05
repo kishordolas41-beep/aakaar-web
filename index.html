@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aakar</title>
+    <style>
+        :root {
+            --bg-color: #fcfbf9;
+            --text-color: #000000;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+        .logo-container {
+            text-align: center;
+        }
+        .dancer-logo {
+            width: 150px;
+            height: auto;
+            fill: var(--text-color);
+            animation: jumpIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+            letter-spacing: 2px;
+        }
+        @keyframes jumpIn {
+            0% { transform: scale(0) translateY(100px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        #main-content {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 { text-align: center; font-size: 1.8rem; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; }
+        input[type="text"], input[type="tel"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--text-color);
+            background: transparent;
+            color: var(--text-color);
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        .facility-list {
+            margin-top: 40px;
+            border-top: 1px solid var(--text-color);
+            padding-top: 20px;
+        }
+        .facility-list h3 { margin-bottom: 15px; font-size: 1.2rem; }
+        .facility-list ul { padding-left: 20px; }
+        .facility-list li { margin-bottom: 8px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div id="splash-screen">
+    <div class="logo-container">
+        <!-- SVG Dancer Logo Placeholder -->
+        <svg class="dancer-logo" viewBox="0 0 100 100">
+            <path d="M50 10 C30 10, 20 30, 30 50 C40 70, 60 70, 70 50 C80 30, 70 10, 50 10 Z" />
+        </svg>
+        <div class="brand-name">AAKAAR</div>
+    </div>
+</div>
+
+<div id="main-content">
+    <h1>Student Registration</h1>
+    <form id="visitorForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" required placeholder="Enter mobile number">
+        </div>
+        <div class="form-group">
+            <label for="style">Dance Style</label>
+            <select id="style">
+                <option value="hiphop">Hip Hop</option>
+                <option value="contemporary">Contemporary</option>
+                <option value="bollywood">Bollywood</option>
+            </select>
+        </div>
+        <button type="submit">Get OTP</button>
+    </form>
+
+    <div class="facility-list">
+        <h3>Our Facilities</h3>
+        <ul>
+            <li>24/7 CCTV Monitoring</li>
+            <li>First Aid Medical Box</li>
+            <li>Secure Shoe Rack & Storage</li>
+            <li>Clean & Hygienic Washrooms</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => splash.remove(), 1000);
+        }, 3000);
+    });
+
+    document.getElementById('visitorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('OTP has been sent!');
+    });
+</script>
+
+</body>
+</html>
